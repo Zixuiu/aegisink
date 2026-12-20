@@ -1,9 +1,9 @@
 ---
-name: zixuiu
+name: aegisink
 description: "先复述用户意思、确认无误才动手；禁止凭猜测开方子的系统排障库（基于 Aegis systematic-debugging 改造）"
 ---
 
-# zixuiu — 系统排障库
+# aegisink — 系统排障库
 
 ## 核心原则
 
@@ -11,7 +11,7 @@ description: "先复述用户意思、确认无误才动手；禁止凭猜测开
 
 ---
 
-## Intent Check（执行前必读）—— zixuiu 最强约束
+## Intent Check（执行前必读）—— aegisink 最强约束
 
 在读任何错误、做任何推断或改动前，必须：
 
@@ -241,7 +241,7 @@ replace root-cause, rule-effect, and verification evidence.
 
 ---
 
-## zixuiu 补充约束（个人库专用）
+## aegisink 补充约束（个人库专用）
 
 1. **意图优先**：任何任务开始前，先用一句话说明“我理解你的需求是……”，等用户确认后才进入 Step 1。
 2. **零猜测**：不得出现“可能是”“大概”“应该是”这类未经证实的推断作为修复依据。
