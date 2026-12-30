@@ -41,30 +41,23 @@ Bug, failure, or unexpected behavior:
    L1 symptom → L2 logic → L3 system → L4 architecture → L5 cross-system
    contract → L6 platform → L7 spec gap. Layers are observation altitudes,
    not one causal chain; the causal shape at the stop altitude is classified
-   explicitly before any root claim. Stop only when causal proof accounts
-   for the recurrence generator or reaches a T-class boundary.
+   explicitly before any root claim. Stop only when causal proof accounts for
+   the recurrence generator.
 2. **Identify owner** — compare working behavior, trace the bad value, locate the
    canonical owner, and treat duplicate owners as a finding.
-3. **Decide before editing** — Before fixing, run Patch-Shape Triage and Ripple Signal Triage when shared logic,
-   contracts, fallbacks, adapters, producer/consumer seams, or source-of-truth
-   boundaries are involved. Surface Change Necessity for any new source-code
-   path or non-trivial source edit. Run Minimality Check for a new branch,
-   fallback, adapter, owner, or compatibility path, and Pre-Edit Complexity
-   Check for an overloaded owner or complexity growth. After Change Necessity
-   selects `code-change` and before the first repair edit, own the TDD Route for
-   the repair slice per `test-driven-development` (`off` default; `strict` on
-   behavior/bugfix/shared/contract/persistence/permission/migration risk).
+3. **Decide before editing** — before fixing, run Patch-Shape Triage and Ripple
+   Signal Triage when shared logic, contracts, fallbacks, adapters,
+   producer/consumer seams, or source-of-truth boundaries are involved. Surface
+   Change Necessity for any new source-code path or non-trivial source edit.
+   Run Minimality Check for a new branch, fallback, adapter, owner, or
+   compatibility path, and Pre-Edit Complexity Check for an overloaded owner or
+   complexity growth.
 4. **Prove** — test one hypothesis with the smallest reproduction or
-   verification. A failing test first is required only by a recorded
-   `TDD Route: strict`; with `TDD Mode: off`, do not require a failing test or
-   RED/GREEN cycle. Three failed fixes means stop and question architecture.
+   verification. Three failed fixes means stop and question architecture.
 5. **Repair and close** — fix minimally at the canonical owner, verify in
    proportion to risk, review architecture, and close both repair and
    retirement tracks. If a symptom remains or shifts, reopen the causal model;
    do not assume it is a separate defect.
-
-Done: confidence ≥ B, causal status matches recurrence evidence or an external
-terminal, tracks explicit, no H signal, and required D evidence passes.
 
 ## Core invariant
 
@@ -77,26 +70,18 @@ apparent size or risk, determine investigation depth.
 
 ## Quick bug lane
 
-For an evidenced local, reproducible, single-owner bug with no patch-shape signal, keep
-the readback compact: `Symptom`, `Reproduction`, `Root Cause`, `Change
-Necessity`, `Fix Boundary`, and `Verification`. Skip the causal card only when
-the causal-proof owner's `Quick Exit Proof` passes. This reduces readback, not
-the causal coverage or evidence standard.
+For an evidenced local, reproducible, single-owner bug with no patch-shape
+signal, keep the readback compact: `Symptom`, `Reproduction`, `Root Cause`,
+`Change Necessity`, `Fix Boundary`, and `Verification`. This reduces readback,
+not the causal coverage or evidence standard.
+
 Quick bug lane must surface Change Necessity before source edits. One sentence
 may cover the user-visible need, no-change/non-code option, why code must
 change, minimum boundary, and an explicit decision token such as
 `Decision: code-change`. If shared logic, a contract, fallback, duplicate
 owner, consumer patch, or cross-module behavior appears, leave this lane.
 
-`Aegis Visibility` names the evidence/owner/patch-shape/verification effect.
-Pass root cause, avoided misfix, boundary, evidence, complexity, and risk to
-`verification-before-completion`; no separate receipt.
-
 ## Diagnose before repair
-
-For UI/interaction defects, compose `ui-ux-governance` for relevant state and
-recovery rules at the user-visible seam. Keep reproduction/root-cause ownership
-here; a proposed manual check is not executed evidence.
 
 ### 禁止凭猜测开方子
 
@@ -113,8 +98,8 @@ here; a proposed manual check is not executed evidence.
    to load-bearing elements as the test input, never the fix scope: still drill
    upward; test at the correct seam.
 3. Inspect recent changes and compare a working example. Code is evidence; if
-   authority, glossary, code, and tests disagree, compose
-   `establishing-project-context` rather than silently redefining a term.
+   authority, glossary, code, and tests disagree, say which one you are
+   treating as the source of truth instead of silently redefining a term.
 4. Instrument component boundaries, then trace the bad value toward its source.
    Read `root-cause-tracing.md` **only when the observed bad value is several
    calls or components downstream from its origin**.
@@ -147,49 +132,42 @@ Decision: fix owner | continue investigation | escalate
 A locally green test does not erase triage; a renamed carrier is not a new direction.
 
 When a repair may reinterpret or retire existing semantics, responsibility,
-contract, or relationship, name the behavior to preserve, highest-risk
-counterexample, and material unknown. For each known explicit anchor or
+contract, or relationship, name the behavior to preserve, the highest-risk
+counterexample, and the material unknown. For each known explicit anchor or
 upstream/downstream reference, state its role and disposition: preserve, rebind
 to the canonical owner, retire with reason, or reject because of conflict.
 Leave unresolved relationships unknown; do not re-infer them downstream.
-Bind role before value and retire invalid responsibility, not evidenced carrier
-capability. This bounded reminder is not a behavior matrix, relationship graph,
-referential-integrity proof, or exhaustive discovery claim. It adds no artifact,
-TDD risk signal, or regression scope; the existing TDD route owner and
-configured/default mode still apply.
 
 If the diagnosis crosses L3, a patch-shape signal fires, a user disputes the
 root claim, a prior fix leaves a symptom, compound/root topology is plausible,
 two or more anchored manifestations of one incident exist, reproduction
-conditions diverge across occurrences, or an
-upstream producer/config/default/contract/spec remains unexcluded, read
-`root-cause-claim-contract.md` **before claiming a root cause**. It is the sole
-owner of the Pre-Claim Gate, causal-closure/falsifier proof, layer-ceiling
-proof, and Causal Topology Gate.
+conditions diverge across occurrences, or an upstream
+producer/config/default/contract/spec remains unexcluded, read
+`root-cause-claim-contract.md` **before claiming a root cause**.
 
 ### Change Necessity
 
-This decision is behavior-triggered, not prompt-triggered. It applies to any new source-code path. Before that path or a non-trivial source edit, expose the `Change Necessity` decision (`no-change | docs/config-only | code-change | needs-clarification`); field detail lives in `advanced-debugging-governance.md`.
+This decision is behavior-triggered, not prompt-triggered. It applies to any new
+source-code path. Before that path or a non-trivial source edit, expose the
+`Change Necessity` decision (`no-change | docs/config-only | code-change |
+needs-clarification`).
 
 ### Minimality and owner fit
 
-For any proposed branch, fallback, adapter, compatibility path, or new owner, run `Minimality Check` (fields in `advanced-debugging-governance.md`) with verdict `sufficient repair | local patch | needs first-principles review`, and retire invalid responsibility: a `local patch` needs a retention reason and retirement trigger. For a new non-ordinary repair surface, run the `Existence Check` in `docs/current/AEGIS_MINIMALITY_REFERENCE.md`. If retirement involves old code,
-external compatibility, or persistent-state risk, compose
-`anti-entropy-governance`; it chooses the retirement path but never grants
-destructive authority.
+For any proposed branch, fallback, adapter, compatibility path, or new owner,
+run `Minimality Check` with verdict `sufficient repair | local patch | needs
+first-principles review`, and retire invalid responsibility: a `local patch`
+needs a retention reason and retirement trigger.
 
-Before editing an overloaded or mixed-purpose owner, complete `Pre-Edit Complexity Check` and `Pre-Edit Owner-Fit Decision` (templates in `advanced-debugging-governance.md`).
-
-Use `using-aegis/references/complexity-governance.md` for pressure signals.
+Before editing an overloaded or mixed-purpose owner, complete
+`Pre-Edit Complexity Check` and `Pre-Edit Owner-Fit Decision`.
 Do not add `new-responsibility` in place by default. If the safer boundary
 changes the approved shape, update the plan/spec first.
 
 ## Repair and proportional verification
 
 Repair each evidenced cause needed for the scoped outcome at its responsible
-owner; do not force independent causes into one owner or bundle “while here” work. Under strict TDD, create
-the smallest failing test first. With TDD off, a reproduction is diagnostic
-evidence, not a RED gate or a prerequisite for production edits.
+owner; do not force independent causes into one owner or bundle “while here” work.
 
 Verification must match the risk:
 
@@ -198,32 +176,15 @@ Verification must match the risk:
   and compatibility boundary;
 - fallback/owner retirement: main-path, lingering-reference, negative, and
   boundary checks;
-- timing/concurrency repair: read `condition-based-waiting.md` **only when
-  evidence identifies polling, sleeps, or race timing as part of the cause**;
-- invalid state crossing several trusted boundaries: read
-  `defense-in-depth.md` **only after the root repair is known and evidence shows
-  a second independent validation boundary is required**.
+- timing/concurrency repair: verify under representative load, not a single
+  lucky run;
+- invalid state crossing several trusted boundaries: read `defense-in-depth.md`
+  **only after the root repair is known and evidence shows a second independent
+  validation boundary is required**.
 
-Read `advanced-debugging-governance.md` **before another fix** for failed/
-persistent / divergent repair or three failures; for unclear/disputed stop /
-Layer Stop Card / intervention; or plausible compound root. Closeout triggers:
-repair-added patch-shape; multi-site/one-regression;
-remaining pattern/anomaly/duplicate/wrong-owner/downstream repair;
-uninspected same-symptom fix; open recurrence/unsupported root status;
-missing compound topology-specific member/anti-disguise proof;
-outside-repo authority; unmigrated
-published-contract break; undefined spec; missing permission/info. They route H/T/D;
-detail is not causal proof.
-
-For non-trivial debugging with configured workspace support, use
-`<aegis-workspace-helper>` to `init`, `new-work`, `add-evidence`, and `check`
-the target project. Command details belong to long-task-continuation.
-
-Failed attempts use `<aegis-workspace-helper> add-attempt`; `add-evidence` is terminal-only.
-
-Fast bug fix or quick bug fix pressure does not skip this: if Ripple Signal
-Triage fires, record it before editing and verify the canonical owner plus
-affected downstream path. Records are advisory, not completion authority.
+Read `advanced-debugging-governance.md` **before another fix** for failed /
+persistent / divergent repair or three failures; for an unclear or disputed
+stop; or a plausible compound root.
 
 ## Closure
 
@@ -234,16 +195,13 @@ Always report:
   disposition, retention reason/trigger, removal check.
 
 Confirm the reproduction, same-pattern handling, authority, complexity, and
-retirement. Prefix debug logs (e.g. `[DEBUG-a4f2]`); confirm one-grep removal before close. Confidence: A = direct regression evidence; B = strong evidence
-with bounded unknowns; C = partial and not resolved.
-
-`Trace Digest` may summarize audit evidence; never expose chain-of-thought or
-replace root-cause, rule-effect, and verification evidence.
+retirement. Prefix debug logs (e.g. `[DEBUG-a4f2]`) and confirm one-grep removal
+before close. State your confidence as evidence, not a letter grade.
 
 ---
 
 ## aegisink 补充约束（个人库专用）
 
-1. **意图优先**：任何任务开始前，先用一句话说明“我理解你的需求是……”，等用户确认后才进入 Step 1。
+1. **意图优先**：任何任务开始前，先把「我理解你的需求是……」落到心里或一句话交代；意思明确直接进 Step 1，不明确才问用户。
 2. **零猜测**：不得出现“可能是”“大概”“应该是”这类未经证实的推断作为修复依据。
-3. **可追溯**：每一步修改必须对应一条用户确认过的现象或错误证据。
+3. **可追溯**：每一步修改必须对应一条已确认的现象或错误证据。
