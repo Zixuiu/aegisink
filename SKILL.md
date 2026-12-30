@@ -9,6 +9,8 @@ description: "先复述用户意思、确认无误才动手（默认自行确认
 
 **多验证，少去猜。** 不确定就先检查、先运行、先读证据；不要凭直觉或模式匹配猜测根因，不要在未验证的前提下下修复决定。验证成本低于误判成本，优先验证再行动。
 
+**优先级声明：** 本技能是通用方法论。当它和用户的显式规则（例如「禁止任何等待」「默认别反复问我」）冲突时，以用户规则为准。
+
 ---
 
 ## Intent Check（执行前必读）—— aegisink 最强约束
@@ -197,6 +199,21 @@ Always report:
 Confirm the reproduction, same-pattern handling, authority, complexity, and
 retirement. Prefix debug logs (e.g. `[DEBUG-a4f2]`) and confirm one-grep removal
 before close. State your confidence as evidence, not a letter grade.
+
+---
+
+## 真实例子（Quick bug lane）
+
+云电脑 Linux 编译报错：`error[E0308]: mismatched types ... expected (), found &mut Command`。
+
+- **Symptom**：`cargo build --release` 在 `camoufox-replay` 上挂掉，日志尾行 `BUILD_RC=101`。
+- **Reproduction**：用同一份构建脚本重跑，报错稳定复现。
+- **Root Cause**：`src/platform/cgroup.rs:77` 的 `unsafe { command.pre_exec(...) }` 少了分号，成了块尾表达式。
+- **Change Necessity**：`code-change`，一行补分号。
+- **Fix Boundary**：只改真正在编译的那份源码（构建树 `/root/.capy/work/fastink-perf/rust`），不要去改别处的同名文件。
+- **Verification**：重编通过，`BUILD_RC=0`，产出 18.7MB 二进制。
+
+这一单的教训：症状是「类型不匹配」，但真正的坑是「之前那次修复改在了另一份源码上，而且文件是 CRLF，`sed` 的 `$` 锚点没匹配上」——所以 Verify 要验「改的是不是被编译的那份文件」，而不是只看改没改。
 
 ---
 
